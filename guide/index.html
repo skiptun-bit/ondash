@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>매뉴얼 | OnDash</title>
+<meta name="description" content="처음 설정부터 차에서 열기, 화면 나누기, 안 될 때 확인할 것까지.">
+<meta property="og:title" content="매뉴얼 | OnDash">
+<meta property="og:description" content="처음 설정부터 차에서 열기, 화면 나누기, 안 될 때 확인할 것까지.">
+<meta property="og:image" content="https://ondash.kr/m/og.jpg">
+<meta property="og:url" content="https://ondash.kr/guide/">
+<link rel="canonical" href="https://ondash.kr/guide/">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230b6bf2'/><path d='M16 7l8 17-8-4.5L8 24z' fill='%23fff'/></svg>">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="/page.css">
+</head>
+<body>
+<header><a href="/">OnDash</a><nav aria-label="메뉴"><a href="/#install">설치</a><a href="/guide/" aria-current=page>매뉴얼</a><a href="/spare/">공기계</a><a href="/release/">릴리즈노트</a></nav></header>
+<main>
+<h1>매뉴얼</h1>
+<p class="lead">앱 1.0.77 기준입니다. 스토어와 앱 안에서는 이름이 아직 CarCast로 나옵니다.</p>
+<div class="toc"><a href="#pair">처음 설정</a><a href="#car">차에서 열기</a><a href="#screen">화면 쓰기</a><a href="#settings">앱 설정</a><a href="#trouble">안 될 때</a></div>
+<p class="warn">운전 중에는 화면을 조작하지 마세요. 설정과 앱 배치는 주차했을 때나 조수석에서만 하세요.</p>
+<h2 id="pair">처음 설정 <small>한 번만, 2분쯤</small></h2>
+<ol class="way">
+<li><b>와이파이에 연결하고 앱 열기</b><p>앱 설치가 아직이면 <a href="/#install">설치 순서</a>부터 보세요. 앱 가운데의 ‘설정하기’를 누르면 아래 순서로 안내합니다.</p></li>
+<li><b>개발자 옵션 켜기</b><p>휴대폰 정보에서 ‘빌드 번호’를 7번 이어서 누르세요. 삼성은 ‘소프트웨어 정보’ 안에 있습니다.</p></li>
+<li><b>무선 디버깅 켜고 페어링</b><p>개발자 옵션에서 ‘무선 디버깅’을 켜고 그 글자를 눌러 들어간 다음 ‘페어링 코드로 기기 페어링’을 누르세요.</p></li>
+<li><b>6자리 숫자를 알림에 넣기</b><p>숫자 창을 띄워 둔 채로 화면 위를 쓸어내려 CarCast 알림에 넣으세요. 켜지는 데 1분까지 걸릴 수 있습니다.</p></li>
+<li><b>배터리 제한 풀기</b><p>앱에 ‘배터리 최적화에서 CarCast 제외’가 보이면 누르세요. 안 하면 차에 타도 안 켜지거나 화면이 끊길 수 있습니다.</p></li>
+<li><b>차 블루투스 고르기</b><p>앱 설정의 ‘차 블루투스’에서 내 차를 고르면 다음부터 차에 탈 때 핫스팟까지 저절로 켜집니다.</p></li>
+</ol>
+<h2 id="car">차에서 열기</h2>
+<ol class="way">
+<li><b>차 와이파이를 내 휴대폰 핫스팟에 연결</b></li>
+<li><b>차 브라우저에 입력</b><span class="addr">ondash.kr</span><p>안 열리면 앱에 나온 주소를 치세요. 보통 192.0.0.4:8765입니다.</p></li>
+<li><b>즐겨찾기에 넣기</b><p>다음부터는 즐겨찾기만 누르면 됩니다.</p></li>
+</ol>
+<p class="lead">핫스팟 대신 집이나 공용 와이파이로 연결하면 처음 한 번 6자리 숫자를 물어봅니다. 숫자는 앱 설정의 ‘핫스팟 말고 와이파이로 연결’에 있습니다. 유심 없는 기기는 <a href="/spare/">공기계로 연결하기</a>를 보세요.</p>
+<h2 id="screen">화면 쓰기</h2>
+<dl>
+<dt>버튼 줄 꺼내기</dt><dd>화면 맨 아래에서 위로 미세요.</dd>
+<dt>뒤로 가기</dt><dd>화면 왼쪽이나 오른쪽 끝에서 안쪽으로 미세요.</dd>
+<dt>화면 나누기</dt><dd>버튼 줄의 ‘화면’에서 한 화면, 반반, 3분할을 고릅니다. 경계를 끌면 크기가 바뀌고, ‘좌우 바꾸기’로 자리를 바꿉니다.</dd>
+<dt>작은 창</dt><dd>앱을 작은 창으로 띄워 아무 데나 끌어 옮깁니다. 모서리를 끌면 크기가 바뀌고, 앱마다 자리와 크기를 기억합니다.</dd>
+<dt>홈에 앱 넣기</dt><dd>홈에서 ‘+ 앱 추가’를 누르세요. ‘편집’에서 앱 두 개를 차례로 누르면 나눠 보기로 묶입니다.</dd>
+<dt>화질</dt><dd>버튼 줄의 ‘설정’에서 최고, 보통, 절약을 고릅니다. 와이파이가 느리거나 휴대폰이 뜨거우면 저절로 낮아집니다.</dd>
+<dt>주소 공유해서 길안내</dt><dd>카톡이나 문자, 지도에서 주소를 ‘CarCast 길안내’로 공유하면 차 화면에 길안내 버튼이 뜹니다. 네이버 지도가 필요합니다.</dd>
+</dl>
+<h2 id="settings">앱 설정</h2>
+<dl>
+<dt>차에서 내리면 핫스팟 끄기</dt><dd>블루투스가 끊기고 30초 뒤에 끕니다.</dd>
+<dt>충전기에 꽂으면 시작 (실험적)</dt><dd>차 블루투스가 안 잡히는 차에서 씁니다. 집에서 충전해도 켜질 수 있습니다.</dd>
+<dt>핫스팟 이중 안전장치</dt><dd>삼성 휴대폰에서만 보입니다. 앱이 핫스팟을 못 켜면 삼성 루틴이 대신 켭니다.</dd>
+<dt>글자·아이콘 크기</dt><dd>차 화면의 글자와 아이콘 크기를 정합니다.</dd>
+</dl>
+<h2 id="trouble">안 될 때</h2>
+<dl>
+<dt>휴대폰을 껐다 켠 뒤로 안 돼요</dt><dd>와이파이에 연결한 상태에서 앱을 한 번 여세요.</dd>
+<dt>차 안에서 앱이 안 켜져요</dt><dd>꺼진 앱을 켜려면 와이파이가 필요합니다. 차에서 내리면 화면 보내기는 저절로 멈추니 밖에서는 ‘정지’를 누르지 마세요.</dd>
+<dt>넷플릭스가 까맣게 나와요</dt><dd>화면 녹화를 막는 앱은 차 화면에 나오지 않습니다.</dd>
+<dt>은행 앱이 안 열려요</dt><dd>개발자 옵션이 켜져 있으면 열리지 않는 은행·보안 앱이 있습니다. 개발자 옵션을 끄면 이 앱은 쓸 수 없습니다.</dd>
+<dt>그래도 안 돼요</dt><dd>앱 설정의 ‘문제 신고’에서 문제를 고르면 기종과 오류 기록이 적힌 메일이 열립니다. 보내기만 누르면 됩니다.</dd>
+</dl>
+<footer><p>안드로이드 13부터 됩니다. 혼자 만드는 앱이고 Tesla, 네이버, YouTube와는 관계없습니다.</p></footer>
+</main>
+</body>
+</html>

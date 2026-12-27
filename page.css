@@ -1,0 +1,35 @@
+/* 매뉴얼·공기계·릴리즈노트 공통. 색과 경로 모양은 index.html과 같음 */
+:root{--ink:#14171c;--soft:#545c67;--road:#0b6bf2;--slow:#f08a00;--line:#e3e6ea}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:#fff;color:var(--ink);font:400 17px/1.65 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:break-word}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--road);outline-offset:3px;border-radius:4px}
+header,main{max-width:760px;margin:0 auto;padding-left:20px;padding-right:20px}
+header{display:flex;flex-wrap:wrap;gap:0 16px;justify-content:space-between;align-items:center;padding-top:14px;padding-bottom:14px}
+header>a{font-size:19px;font-weight:700;letter-spacing:-.01em;text-decoration:none}
+nav{display:flex;gap:16px}
+nav a{padding:10px 0;font-size:15px}
+nav a[aria-current]{color:var(--road);font-weight:600}
+main{padding-top:36px;padding-bottom:24px}
+h1{font-size:clamp(31px,8vw,46px);line-height:1.22;letter-spacing:-.035em;text-wrap:balance}
+.lead{margin-top:16px;color:var(--soft);max-width:32em}
+h2{font-size:22px;letter-spacing:-.02em;margin:52px 0 20px;scroll-margin-top:20px}
+h2 small{font-size:15px;font-weight:400;letter-spacing:0;color:var(--soft);margin-left:8px;white-space:nowrap}
+.toc{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:20px;font-size:15px}
+.toc a{padding:8px 0}
+.way{list-style:none;padding:0}
+.way li{position:relative;padding:0 0 30px 42px}
+.way li:before{content:"";position:absolute;left:6px;top:14px;bottom:-14px;width:12px;background:var(--road)}
+.way li:after{content:"";position:absolute;left:3px;top:5px;width:18px;height:18px;border-radius:50%;background:#fff;border:4px solid var(--ink)}
+.way li:last-child{padding-bottom:0}
+.way li:last-child:before{display:none}
+.way b,dt{font-weight:600;font-size:19px;line-height:1.5;letter-spacing:-.015em}
+.way p,dd{color:var(--soft);max-width:34em}
+dd{margin:2px 0 22px}
+main>ul{padding-left:20px;max-width:36em}
+main>ul li+li{margin-top:8px}
+.addr{font-size:clamp(25px,7.4vw,32px);line-height:1.35;font-weight:700;letter-spacing:-.03em;display:block}
+.warn{border-top:4px solid var(--slow);padding-top:16px;margin-top:32px;max-width:36em}
+footer{margin-top:60px;padding:22px 0 30px;border-top:1px solid var(--line);color:var(--soft);font-size:15px}
