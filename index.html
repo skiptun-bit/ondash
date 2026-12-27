@@ -78,6 +78,25 @@ h1 span{display:block}
 .dock button[aria-pressed=true]{background:#fff;color:#08090b}
 .note{padding:114px var(--pad) 0;color:var(--soft);font-size:15px}
 
+/* 스크롤 = 재생. 동작 줄이기를 켰거나 JS가 없으면 위의 멈춘 첫 화면 그대로 */
+#view,.line,.off{display:none}
+.film{height:620svh;padding:0;background:#0a0b10}
+.film .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.film #view{display:block;position:absolute;inset:0;width:100%;height:100%}
+.film header{position:absolute;z-index:5;left:var(--pad);right:var(--pad);top:0}
+.film .t1{position:absolute;z-index:3;left:var(--pad);right:var(--pad);top:74px;bottom:clamp(24px,5vh,52px);display:flex;flex-direction:column;justify-content:space-between}
+.film .t1 .intro{margin:0}
+.film .t1 .intro p{background:#0b1238d9;padding:12px 18px;border-radius:12px}
+.film h1 span{animation:come 1s cubic-bezier(.2,.8,.2,1) both}
+.film h1 span+span{animation-delay:.18s}
+@keyframes come{from{opacity:0;filter:blur(18px);transform:translateY(.25em)}}
+.film .line{display:block;position:absolute;z-index:3;left:20px;right:20px;top:clamp(84px,13vh,150px);text-align:center;opacity:0;font-size:clamp(40px,7.4vw,112px);text-shadow:0 2px 40px #0a1a5a80}
+.film .line small{display:block;font:600 clamp(16px,1.5vw,21px)/1.5 "IBM Plex Sans KR",sans-serif;letter-spacing:-.01em;margin:16px auto 0;width:fit-content;padding:8px 18px;border-radius:12px;background:#0b1238d9;text-shadow:none}
+.film .last{top:72px;font-size:clamp(28px,3.2vw,46px)}
+.film .car{position:absolute;z-index:2;left:0;top:0;margin:0;transform-origin:0 0;box-shadow:0 2px 0 #3b404a inset}
+.film .off{display:block;position:absolute;inset:-1px;border-radius:inherit;z-index:4;background:#0b0c10;pointer-events:none}
+.film+.note{padding-top:28px}
+
 /* 큰 말 세 줄 */
 .say{padding-top:clamp(56px,7vw,100px)}
 .say div{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:8px 48px;align-items:end;padding:clamp(24px,3.4vw,48px) 0;border-top:3px solid var(--ink)}
@@ -128,6 +147,8 @@ footer div{display:flex;flex-wrap:wrap;gap:4px 28px;margin-bottom:24px;color:#ff
 footer div a{padding:8px 0}
 @media(max-width:800px){
 .scr{aspect-ratio:1/1.02}
+.film .scr{aspect-ratio:1/.92}
+.film .car{margin:0}
 .car{margin-left:-10px;margin-right:-10px}
 .say div,.real,#install,.open ol,.not dl{grid-template-columns:minmax(0,1fr)}
 .side{position:static}
@@ -141,11 +162,19 @@ h2{font-size:clamp(38px,10vw,64px)}
 </style>
 </head>
 <body>
-<div class="hero">
+<div class="hero" id="hero">
+<div class="stage">
+<canvas id="view" aria-hidden="true"></canvas>
 <header><b>OnDash</b><nav aria-label="메뉴"><a href="#install">설치</a><a href="/guide/">매뉴얼</a><a href="/spare/">공기계</a><a href="/release/">릴리즈노트</a></nav></header>
+<div class="t1">
 <h1><span>테슬라에 네이버지도,</span><span>그 옆에 유튜브</span></h1>
 <div class="intro"><p>안드로이드 휴대폰의 앱을 차 브라우저에 띄웁니다. 차에는 설치할 게 없습니다.</p><a class="go" href="#install">무료로 설치하기</a></div>
-<div class="car">
+</div>
+<p class="big line">차는 그대로<small>차에 설치하는 것도, 바꾸는 것도 없습니다.</small></p>
+<p class="big line">휴대폰이 차로<small>내 휴대폰의 앱이 차 화면에 따로 뜹니다.</small></p>
+<p class="big line">그 옆에 유튜브</p>
+<p class="big line last">직접 나눠 보세요</p>
+<div class="car" id="car"><div class="off" id="off"></div>
 <div class="scr" id="scr">
 <div class="app" id="map">
 <svg viewBox="0 0 900 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -182,6 +211,7 @@ h2{font-size:clamp(38px,10vw,64px)}
 <div id="bar" role="separator" aria-orientation="vertical" aria-label="두 앱의 크기 나누기" aria-valuemin="25" aria-valuemax="75" aria-valuenow="50" tabindex="0"></div>
 </div>
 <div class="dock" role="group" aria-label="화면 배치"><button type="button" data-l="one">한 화면</button><button type="button" data-l="half" aria-pressed="true">반반</button><button type="button" data-l="three">3분할</button><button type="button" data-l="pip">작은 창</button><button type="button" id="swap">좌우 바꾸기</button></div>
+</div>
 </div>
 </div>
 <p class="note">실제 앱의 화면 나누기를 그림으로 옮긴 체험판입니다. 버튼을 누르고 가운데 막대를 끌어 보세요.</p>
@@ -260,8 +290,114 @@ function drag(el,move){
 drag(bar,x=>cut=clamp(x,25,75));
 drag(vid,(x,y,sx,sy)=>{px=clamp(x+sx,0,58);py=clamp(y+sy,0,54)});
 bar.onkeydown=e=>{const d={ArrowLeft:-5,ArrowRight:5}[e.key];if(d){e.preventDefault();touched=true;cut=clamp(cut+d,25,75);draw()}};
-// 처음엔 지도만, 곧 유튜브가 옆에 붙음 = 제목 그대로
-if(!calm){scr.classList.add('drag');mode='one';draw();scr.offsetWidth;scr.classList.remove('drag');setTimeout(()=>{if(!touched){mode='half';draw()}},1100)}else draw();
+draw();
+if(!calm)film();
+
+/* 첫 화면 영화. 세상 좌표 1600×1000 하나를 카메라(cx, cy, k)로 비춤. 장면은 전부 스크롤 위치 s(화면 몇 개 내려왔나)에서 나오므로 올리면 거꾸로 감김 */
+function film(){
+  const hero=$('#hero'),cv=$('#view'),g=cv.getContext('2d'),car=$('#car'),off=$('#off'),t1=$('.t1'),lines=[...document.querySelectorAll('.line')];
+  hero.classList.add('film');
+  const VX=800,VY=330,SW=620,SY=690;             // 소실점, 차 화면의 폭과 가운데 높이
+  let W,H,tall,cw,ch,s=0,on=false,prev=0,road=0,was='';
+  const ease=x=>x*x*(3-2*x),span=(x,a,b)=>ease(clamp((x-a)/(b-a),0,1));
+  function size(){
+    W=hero.clientWidth;H=$('.stage').clientHeight;tall=W<=800;
+    const d=Math.min(devicePixelRatio||1,1.5);cv.width=W*d;cv.height=H*d;cv._d=d;
+    cw=Math.min(1180,W-20,(H-230)*(tall?.98:1.72));car.style.width=cw+'px';ch=car.offsetHeight;
+  }
+  function cam(s){
+    const kb=Math.max(W/1600,H/1000),k0=kb*2,k1=tall?W*.86/SW:kb,k2=cw/SW;
+    const keys=[[0,240,k0],[.45,240,k0*.97],[1.45,tall?560:470,k1],[3.25,tall?560:480,k1*1.05],[4.35,SY-34/k2,k2],[9,SY-34/k2,k2]];
+    let i=0;while(s>keys[i+1][0])i++;const a=keys[i],b=keys[i+1],u=ease((s-a[0])/(b[0]-a[0]));
+    return{cy:a[1]+(b[1]-a[1])*u,k:a[2]*Math.pow(b[2]/a[2],u)};
+  }
+  // 고정된 무작위: 도시와 불빛이 매번 같은 모양
+  let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+  const city=[];for(let x=-900;x<2500;){const w=26+rnd()*64,h=(18+rnd()*88)*(x>640&&x<960?.12:x>540&&x<1060?.5:1);city.push({x,w,h,l:[...Array(9)].map(()=>[rnd(),rnd()])});x+=w+rnd()*10}
+  const stars=[...Array(60)].map(()=>[rnd()*2600-500,rnd()*300-420,rnd()]);
+  const cars=[...Array(9)].map((_,i)=>({o:rnd()*30,l:i%2?1:-1,x:120+rnd()*70+(i%3)*190}));
+  const poly=(c,...p)=>{g.fillStyle=c;g.beginPath();p.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.fill()};
+  const glow=(x,y,r,c)=>{const q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,c);q.addColorStop(1,c.slice(0,7)+'00');g.fillStyle=q;g.fillRect(x-r,y-r,r*2,r*2)};
+  const at=(X,Y,z)=>[VX+X/z,VY+Y/z];
+  function outside(){
+    let q=g.createLinearGradient(0,-420,0,VY);[[0,'#071a6e'],[.45,'#0b4be0'],[.76,'#4a60ea'],[.86,'#9a6cc8'],[.95,'#ff8f6b'],[1,'#ffd08a']].forEach(c=>q.addColorStop(...c));
+    g.fillStyle=q;g.fillRect(-1500,-1500,4600,1500+VY+2);
+    stars.forEach(([x,y,b])=>{g.fillStyle=`rgba(255,255,255,${.25+b*.5})`;g.fillRect(x,y,1.6,1.6)});
+    glow(VX+30,VY,250,'#ffe0a8d0');
+    g.fillStyle='#fff6dc';g.beginPath();g.arc(VX+30,VY-14,34,0,7);g.fill();
+    poly('#4c4bb0',[-900,VY],[-500,VY-60],[-100,VY-104],[260,VY-54],[520,VY-22],[800,VY],[1050,VY-26],[1330,VY-86],[1700,VY-58],[2500,VY-110],[2500,VY]);
+    city.forEach(b=>{g.fillStyle='#1c2a72';g.fillRect(b.x,VY-b.h,b.w,b.h+2);g.fillStyle='#ffca7a';b.l.forEach(([u,v])=>g.fillRect(b.x+4+u*(b.w-10),VY-b.h+5+v*(b.h-10),2.6,3.4))});
+    // 땅과 강
+    q=g.createLinearGradient(0,VY,0,660);q.addColorStop(0,'#c77a86');q.addColorStop(.25,'#3a3f9a');q.addColorStop(1,'#101a4e');g.fillStyle=q;g.fillRect(-1500,VY,4600,420);
+    for(let i=0;i<26;i++){const z=1.05+((i*.37+road*.05)%9),y=VY+300/z,x=1180+((i*197)%900);g.fillStyle=`rgba(255,205,140,${.5/z+.12})`;g.fillRect(VX+(x-VX)/z*1.5,y,150/z,3.4/z)}
+    // 길
+    q=g.createLinearGradient(0,VY,0,640);q.addColorStop(0,'#8f6a86');q.addColorStop(.2,'#363a70');q.addColorStop(1,'#14173a');
+    poly(q,[VX,VY],[VX+2,VY],at(980,300,.8),at(-980,300,.8));
+    const strip=(X,w,z1,z2,c)=>poly(c,at(X-w,300,z2),at(X+w,300,z2),at(X+w,300,z1),at(X-w,300,z1));
+    strip(-900,9,.8,60,'#ffe9c0');strip(900,9,.8,60,'#ffe9c0');strip(0,7,.8,60,'#ffb13d');
+    for(let i=0;i<26;i++){const z=((i*1.2-road%1.2)+31.2)%31.2+.75;[-450,450].forEach(X=>strip(X,8,z,z+.55,'#ffffffd0'))}
+    // 달리는 차들: 우리 쪽은 빨간 뒷불, 맞은편은 흰 앞불. 꼬리를 길게 끌어 속도를 보임
+    g.lineCap='round';
+    cars.forEach(c=>{const m=c.l>0,z=m?2.6+((c.o+road*.12)%16):((c.o*1.6-road*1.7)%26+26)%26+.9,len=m?.5:1.5+z*.12;
+      [-46,46].forEach(d=>{const a=at(c.l*c.x+d,m?235:245,z),b=at(c.l*c.x+d,m?235:245,z+len);g.strokeStyle=m?'#ff3b3bd0':'#fff4d8c0';g.lineWidth=Math.max(1,15/z);g.beginPath();g.moveTo(...a);g.lineTo(...b);g.stroke();glow(a[0],a[1],58/z,m?'#ff4a3ab0':'#fff1c8b0')})});
+    // 가로등
+    for(let i=11;i>=0;i--){const z=((i*2.6-road%2.6)+31.2)%31.2+.7;[-1,1].forEach(d=>{const a=at(d*1010,300,z),b=at(d*1010,-430,z),c=at(d*800,-455,z);g.strokeStyle='#10163f';g.lineWidth=Math.max(.8,17/z);g.beginPath();g.moveTo(...a);g.lineTo(...b);g.lineTo(...c);g.stroke();glow(c[0],c[1],110/z,'#ffd48ae0');g.fillStyle='#fff3d4';g.beginPath();g.arc(c[0],c[1],10/z,0,7);g.fill()})}
+  }
+  const rr=(x,y,w,h,r)=>{g.beginPath();g.roundRect(x,y,w,h,r)};
+  function cabin(lit){
+    // 유리 밖은 모두 차 안
+    g.beginPath();g.rect(-3000,-3000,7600,7600);g.moveTo(300,-60);g.quadraticCurveTo(800,-92,1300,-60);g.quadraticCurveTo(1330,-56,1346,-30);g.lineTo(1600,575);g.quadraticCurveTo(800,548,0,575);g.lineTo(254,-30);g.quadraticCurveTo(270,-56,300,-60);g.closePath();
+    g.fillStyle='#0c0d12';g.fill('evenodd');
+    g.strokeStyle='#5b6bd060';g.lineWidth=3;g.beginPath();g.moveTo(0,575);g.lineTo(254,-30);g.moveTo(1600,575);g.lineTo(1346,-30);g.stroke();
+    if(!tall){rr(690,-72,220,62,20);g.fillStyle='#08090c';g.fill();rr(700,-63,200,42,14);g.fillStyle='#6a5a9c';g.fill()}
+    // 대시보드
+    let q=g.createLinearGradient(0,555,0,760);q.addColorStop(0,'#2b2c3a');q.addColorStop(.35,'#191a21');q.addColorStop(1,'#101116');
+    g.fillStyle=q;g.beginPath();g.moveTo(-3000,600);g.lineTo(0,575);g.quadraticCurveTo(800,548,1600,575);g.lineTo(4600,600);g.lineTo(4600,4600);g.lineTo(-3000,4600);g.fill();
+    g.strokeStyle='#ffb98a90';g.lineWidth=2.5;g.beginPath();g.moveTo(0,575);g.quadraticCurveTo(800,548,1600,575);g.stroke();
+    q=g.createLinearGradient(0,0,1600,0);q.addColorStop(0,'#77716a');q.addColorStop(.5,'#d8d0c4');q.addColorStop(1,'#77716a');g.fillStyle=q;g.beginPath();g.moveTo(-600,712);g.quadraticCurveTo(800,684,2200,712);g.lineTo(2200,744);g.quadraticCurveTo(800,716,-600,744);g.fill();
+    rr(630,900,340,1500,60);g.fillStyle='#16171d';g.fill();
+    if(lit){g.globalAlpha=lit;glow(VX,SY,720,'#2f7bff70');g.globalAlpha=1}
+    // 운전대
+    g.strokeStyle='#050608';g.lineWidth=40;g.beginPath();g.arc(330,905,225,0,7);g.stroke();
+    g.strokeStyle='#4a4d5c';g.lineWidth=3;g.beginPath();g.arc(330,905,243,3.5,5.9);g.stroke();
+    g.fillStyle='#08090c';rr(240,860,180,96,40);g.fill();g.lineWidth=36;g.strokeStyle='#08090c';g.beginPath();g.moveTo(120,905);g.lineTo(540,905);g.stroke();
+  }
+  // 휴대폰과, 휴대폰에서 차 화면으로 이어지는 길안내 파란 경로
+  function phone(s){
+    const a=span(s,1.75,2.25);if(!a)return;
+    const x=tall?VX:1290,y0=tall?1235:800,y=y0+(1-a)*520,rot=tall?0:.12;
+    const r=span(s,2.25,2.8);
+    if(r){const ph=310*ch/cw,path=tall?[[x,y0-120],[x,y0-170],[x,SY+ph],[x,SY+ph-30]]:[[x-60,y0-40],[x-120,y0-40],[1200,SY+20],[VX+300,SY+20]];
+      const n=Math.max(2,Math.round(r*40)),pt=u=>{const v=1-u,[A,B,C,D]=path;return[0,1].map(i=>v*v*v*A[i]+3*v*v*u*B[i]+3*v*u*u*C[i]+u*u*u*D[i])};
+      [['#fff',30],['#1a8cff',19]].forEach(([c,w])=>{g.strokeStyle=c;g.lineWidth=w;g.lineCap='round';g.lineJoin='round';g.beginPath();for(let i=0;i<=n;i++)g.lineTo(...pt(i/40));g.stroke()});}
+    g.save();g.translate(x,y);g.rotate(rot);
+    rr(-74,-152,148,304,26);g.fillStyle='#e6e8ee';g.fill();rr(-68,-146,136,292,21);g.fillStyle='#0a0b10';g.fill();
+    rr(-62,-140,124,280,17);g.fillStyle='#123bb8';g.fill();g.fillStyle='#0a0b10';g.beginPath();g.arc(0,-126,5,0,7);g.fill();
+    [['#14c26b',-34,-70],['#ff3344',34,-70],['#ffd23f',-34,-2],['#ffffff',34,-2],['#ff8a3d',-34,66],['#8f6bff',34,66]].forEach(([c,X,Y],i)=>{const hot=i<2?1+.14*Math.sin(clamp((s-2.05-i*1.2)*4,0,Math.PI)):1;g.save();g.translate(X,Y);g.scale(hot,hot);rr(-25,-25,50,50,14);g.fillStyle=c;g.fill();g.fillStyle='#fff';if(i===0){g.beginPath();g.moveTo(0,-14);g.lineTo(11,13);g.lineTo(0,7);g.lineTo(-11,13);g.fill()}if(i===1){g.beginPath();g.moveTo(-7,-11);g.lineTo(12,0);g.lineTo(-7,11);g.fill()}g.restore()});
+    g.restore();
+  }
+  const win=(e,s,a,b,c,d,lift)=>{const o=Math.min(a===b?1:span(s,a,b),1-span(s,c,d));e.style.opacity=o;e.style.visibility=o<.01?'hidden':'visible';if(lift)e.style.transform=`translateY(${(1-span(s,a,b))*36-span(s,c,d)*36}px)`};
+  function frame(now){
+    if(!on)return;
+    const dt=Math.min(60,now-prev);prev=now;
+    const goal=clamp(-hero.getBoundingClientRect().top/H,0,5.2);s+=(goal-s)*(1-Math.exp(-dt/110));if(Math.abs(goal-s)<.0005)s=goal;
+    road+=dt*(s<1?.0042-.0026*s:.0016);
+    const {cy,k}=cam(s),d=cv._d,lit=span(s,2.75,3);
+    if(s<4.6||was!=='end'){
+      g.setTransform(d*k,0,0,d*k,d*(W/2-VX*k),d*(H/2-cy*k));
+      outside();const dim=span(s,3.9,4.4);if(dim){g.fillStyle=`rgba(8,12,44,${dim*.8})`;g.fillRect(-3000,-3000,7600,7600)}cabin(lit);phone(s);was=s>=4.6&&s===goal?'end':'';
+    }
+    const z=SW*k/cw;car.style.transform=`translate(${W/2-SW*k/2}px,${H/2+(SY-cy)*k-ch*z/2}px) scale(${z})`;
+    off.style.opacity=1-lit;car.style.opacity=span(s,.55,.95);car.inert=s<4;
+    if(!touched){const m=s<3.3?'one':'half';if(m!==mode){mode=m;draw()}}
+    win(t1,s,0,0,.3,.75,true);t1.inert=s>.6;
+    win(lines[0],s,1.15,1.45,1.7,1.95,true);win(lines[1],s,2.05,2.35,2.95,3.2,true);win(lines[2],s,3.3,3.55,3.85,4.05,true);win(lines[3],s,4.15,4.4,8,9,true);
+    requestAnimationFrame(frame);
+  }
+  size();addEventListener('resize',()=>{size();was=''});
+  document.fonts&&document.fonts.ready.then(size);
+  new IntersectionObserver(([e])=>{const v=e.isIntersecting;if(v&&!on){on=true;prev=performance.now();requestAnimationFrame(frame)}else on=v}).observe(hero);
+}
 
 // 내 차가 경로를 따라감. 화면 밖이면 멈춤
 const rt=$('#rt'),me=$('#me'),len=rt.getTotalLength();let run=false,t=.22,last=0;
