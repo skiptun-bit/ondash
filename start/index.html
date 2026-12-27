@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>그림 보고 따라 하기: 테슬라에 OnDash 설치 | OnDash</title>
+<meta name="description" content="앱 설치부터 개발자 옵션, 무선 디버깅, 6자리 숫자 넣기, 차에서 열기까지 한 단계에 그림 하나씩.">
+<meta property="og:title" content="그림 보고 따라 하기: 테슬라에 OnDash 설치 | OnDash">
+<meta property="og:description" content="앱 설치부터 개발자 옵션, 무선 디버깅, 6자리 숫자 넣기, 차에서 열기까지 한 단계에 그림 하나씩.">
+<meta property="og:image" content="https://ondash.kr/m/share.jpg">
+<meta property="og:url" content="https://ondash.kr/start/">
+<link rel="canonical" href="https://ondash.kr/start/">
+<meta name="theme-color" content="#0b0c0f">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/font/ondash-a.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/font/font.css">
+<link rel="stylesheet" href="/page.css">
+<style>
+.st{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;counter-reset:n var(--from,0)}
+.st li{counter-increment:n;display:grid;grid-template-columns:148px 1fr;gap:16px;background:#ffffff0f;border-radius:22px;padding:16px;min-height:212px}
+.st li:not(:has(.ph)){grid-template-columns:1fr;min-height:0}
+.st h3{font-size:19px;line-height:1.4;letter-spacing:-.02em}
+.st h3:before{content:counter(n);display:block;font-size:26px;color:var(--link)}
+.st p{margin-top:6px;font-size:15px;line-height:1.5;color:var(--soft)}
+.st .ok{color:#7fe0a6}
+.st .go{display:inline-block;margin-top:12px;padding:10px 20px;border-radius:99px;background:var(--road);color:#fff;font-weight:600;font-size:15px;text-decoration:none}
+.ph{align-self:start;height:186px;border-radius:18px;border:3px solid #3b424d;background:#eff0f3;color:#1a1c20;overflow:hidden;padding:11px 8px;font-size:11.5px;font-weight:600;line-height:1.35;display:flex;flex-direction:column;gap:7px}
+.ph>b{font-size:13px;padding:0 4px}
+.ph span,.ph u{display:block;text-decoration:none;background:#fff;border-radius:10px;padding:8px}
+.ph small{display:block;font-size:10px;font-weight:400;color:#666c76}
+.ph .t{position:relative;outline:3px solid #2ecc71}
+.ph .tog{display:flex;justify-content:space-between;align-items:center}
+.ph .tog:after{content:"";width:26px;height:15px;border-radius:9px;background:radial-gradient(circle at 18px 7.5px,#fff 5px,#0000 5.5px),#2a69ff}
+.ph .num{font-size:21px;letter-spacing:.08em;text-align:center}
+.ph u{background:#2a69ff;color:#fff;text-align:center;border-radius:99px}
+.ph .n{background:#20242b;color:#fff}.ph .n small{color:#b9c0ca}
+.ph .n i{display:block;font-style:normal;color:#7fe0a6;margin-top:5px}
+.ph .n i.t{border-radius:6px;padding:4px 6px}
+.ph.d{background:#0b0c0f;color:#fff}.ph.d span{background:#1e2229}.ph.d small{color:#98a2ad}
+.ph.d u{background:#2ecc71;color:#04140a}
+.ph .c{margin:auto 0;padding:16px 8px;text-align:center}
+@media(max-width:700px){.st{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:350px){.st li{grid-template-columns:128px 1fr;gap:12px;padding:12px}}
+</style>
+</head>
+<body>
+<header><a href="/"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#2a69ff"/><path d="M24 10l12 26-12-7-12 7z" fill="#fff"/></svg>OnDash</a><nav aria-label="메뉴"><a href="/#install">설치</a><a href="/guide/">매뉴얼</a><a href="/spare/">공기계</a><a href="/faq/">질문</a><a href="/release/">릴리즈노트</a></nav></header>
+<main>
+<h1>그림 보고 따라 하기</h1>
+<p class="lead">초록 테두리를 누르면 됩니다. 1번부터 차례로 하세요. 처음 한 번만 하면 됩니다.</p>
+<div class="toc"><a href="#app">앱 설치</a><a href="#phone">휴대폰 설정</a><a href="#car">차에서 열기</a></div>
+<h2 id="app">앱 설치</h2>
+<ol class="st" style="--from:0">
+<li><div><h3>구글 그룹에 가입하기</h3><p>아래 단추를 누르고, 열린 화면에서 ‘그룹 가입’을 누르세요.</p><a class="go" href="https://groups.google.com/g/carcast-testers">가입하기</a></div></li>
+<li><div><h3>30분~1시간 기다리기</h3><p>이 페이지를 저장해 두고, 시간이 지나면 다시 여세요.</p></div></li>
+<li><div><h3>앱 설치하기</h3><p>‘테스터 되기’를 누르고 앱을 설치하세요. 앱 이름은 CarCast입니다. 안 열리면 조금 더 기다리세요.</p><a class="go" href="https://play.google.com/apps/testing/com.skiptun.carcast">설치하기</a></div></li>
+<li><div><h3>집 와이파이에 연결하기</h3><p>와이파이가 있어야 다음으로 넘어갈 수 있습니다.</p></div></li>
+</ol>
+<h2 id="phone">휴대폰 설정</h2>
+<ol class="st" style="--from:4">
+<li><div class="ph d" role="img" aria-label="CarCast 앱의 설정하기 단추"><b>CarCast</b><span class="c t">설정하기<small>눌러서 시작</small></span></div><div><h3>CarCast를 열고 ‘설정하기’ 누르기</h3><p class="ok">맞아요: ‘개발자 옵션 켜기’ 창이 나와요.</p></div></li>
+<li><div class="ph d" role="img" aria-label="휴대폰 정보 열기 단추"><b>1/2 개발자 옵션 켜기</b><span>빌드번호를 7번 이어서 누르세요.</span><u class="t">휴대폰 정보 열기</u></div><div><h3>‘휴대폰 정보 열기’ 누르기</h3><p class="ok">맞아요: 휴대폰 정보 화면이 나와요.</p></div></li>
+<li><div class="ph " role="img" aria-label="소프트웨어 정보 메뉴"><b>휴대전화 정보</b><span>상태 정보</span><span>법률 정보</span><span class="t">소프트웨어 정보</span></div><div><h3>‘소프트웨어 정보’ 누르기</h3><p>아래쪽에 있습니다.</p><p class="ok">맞아요: ‘빌드번호’가 보여요.</p></div></li>
+<li><div class="ph " role="img" aria-label="빌드번호 메뉴"><b>소프트웨어 정보</b><span>안드로이드 버전</span><span class="t">빌드번호<small>여기를 7번!</small></span></div><div><h3>‘빌드번호’를 7번 누르기</h3><p>빠르게 이어서 톡톡톡. 비밀번호를 물으면 휴대폰 잠금 번호를 넣으세요.</p><p class="ok">맞아요: 개발자 모드가 켜졌다고 나와요.</p></div></li>
+<li><div class="ph d" role="img" aria-label="무선 디버깅 열기 단추"><b>2/2 페어링</b><span>목록에서 ‘무선 디버깅’을 켜세요.</span><u class="t">무선 디버깅 열기</u></div><div><h3>CarCast로 돌아와 ‘무선 디버깅 열기’ 누르기</h3><p class="ok">맞아요: 개발자 옵션 화면이 나와요.</p></div></li>
+<li><div class="ph " role="img" aria-label="무선 디버깅 스위치"><b>개발자 옵션</b><span>USB 디버깅</span><span class="t tog">무선 디버깅</span></div><div><h3>‘무선 디버깅’ 켜기</h3><p>오른쪽 스위치를 누르세요. 허용할지 물으면 ‘허용’을 누르세요.</p><p class="ok">맞아요: 스위치가 파란색이에요.</p></div></li>
+<li><div class="ph " role="img" aria-label="무선 디버깅 글자"><b>개발자 옵션</b><span>USB 디버깅</span><span class="tog"><em class="t" style="font-style:normal;border-radius:5px;padding:3px">무선 디버깅</em></span></div><div><h3>‘무선 디버깅’ 글자 누르기</h3><p>스위치 말고 왼쪽 글자를 누르세요.</p><p class="ok">맞아요: ‘페어링 코드로 기기 페어링’이 보여요.</p></div></li>
+<li><div class="ph " role="img" aria-label="페어링 코드로 기기 페어링 메뉴"><b>무선 디버깅</b><span>QR 코드로 기기 페어링</span><span class="t">페어링 코드로 기기 페어링</span></div><div><h3>‘페어링 코드로 기기 페어링’ 누르기</h3><p class="ok">맞아요: 숫자 6개가 나와요.</p></div></li>
+<li><div class="ph " role="img" aria-label="여섯 자리 페어링 코드가 나온 창"><b>기기와 페어링</b><span><small>Wi-Fi 페어링 코드</small><em class="num" style="display:block;font-style:normal">123456</em></span></div><div><h3>숫자 6개 보기</h3><p>이 창을 닫지 마세요. 닫으면 숫자가 바뀝니다.</p><p class="ok">맞아요: 화면 위에 CarCast 알림이 내려와요.</p></div></li>
+<li><div class="ph " role="img" aria-label="CarCast 알림의 페어링 코드 입력 단추"><span class="n">CarCast<small>6자리 숫자를 넣으세요</small><i class="t">페어링 코드 입력</i></span><span><small>Wi-Fi 페어링 코드</small><em class="num" style="display:block;font-style:normal">123456</em></span></div><div><h3>알림에서 ‘페어링 코드 입력’ 누르기</h3><p>알림이 안 보이면 화면 맨 위를 아래로 쓸어내리세요.</p><p class="ok">맞아요: 숫자를 쓰는 칸이 나와요.</p></div></li>
+<li><div class="ph " role="img" aria-label="알림 칸에 숫자를 넣고 보내기"><span class="n">CarCast<i class="t" style="color:#fff;display:flex;justify-content:space-between">123456<em style="font-style:normal">➤</em></i></span><span class="n">CarCast<small>설정이 끝났어요. CarCast가 켜졌어요.</small></span></div><div><h3>숫자 6개를 똑같이 쓰고 보내기</h3><p>그림의 123456 말고, 내 휴대폰에 나온 숫자를 쓰세요.</p><p class="ok">맞아요: ‘설정이 끝났어요’가 나와요. 1분까지 걸려요.</p></div></li>
+<li><div class="ph d" role="img" aria-label="USB 디버깅 켜기 단추"><b>USB 디버깅도 켤까요?</b><span>켜 두지 않으면 차에서 연결되지 않을 수 있어요.</span><u class="t">켜기</u></div><div><h3>CarCast를 다시 열고 ‘켜기’ 누르기</h3><p>‘USB 디버깅도 켤까요?’가 나올 때만 누르세요. 안 켜면 차에서 꺼질 수 있습니다.</p></div></li>
+<li><div class="ph d" role="img" aria-label="배터리 최적화 제외 단추"><b>CarCast</b><span>차 화면이 끊기지 않게</span><u class="t">배터리 최적화에서 CarCast 제외</u></div><div><h3>‘배터리 최적화에서 CarCast 제외’ 누르기</h3><p>이 단추가 보일 때만 누르세요.</p></div></li>
+<li><div class="ph d" role="img" aria-label="차 블루투스 메뉴"><b>설정</b><span class="t">차 블루투스<small>고르기 ›</small></span><span>차에서 내리면 핫스팟 끄기</span></div><div><h3>내 차 고르기</h3><p>CarCast 오른쪽 위 설정에서 ‘차 블루투스’를 누르고 내 차를 고르세요. 휴대폰과 차가 블루투스로 연결된 적이 있어야 나옵니다.</p><p class="ok">맞아요: 다음부터 차에 타면 저절로 켜져요.</p></div></li>
+</ol>
+<h2 id="car">차에서 열기</h2>
+<ol class="st" style="--from:18">
+<li><div class="ph d" role="img" aria-label="차 와이파이 목록에서 내 휴대폰"><b>차 Wi-Fi</b><span class="t">내 휴대폰</span><span>다른 와이파이</span></div><div><h3>차 와이파이에서 내 휴대폰 고르기</h3><p>휴대폰 핫스팟이 켜져 있어야 보입니다.</p><p class="ok">맞아요: 차에 와이파이가 연결됐다고 나와요.</p></div></li>
+<li><div class="ph d" role="img" aria-label="차 브라우저 주소 칸"><b>차 브라우저</b><span class="t">ondash.kr</span><span class="c">지도 | 영상</span></div><div><h3>차 브라우저에 ondash.kr 쓰기</h3><p>안 열리면 192.0.0.4:8765를 쓰세요.</p><p class="ok">맞아요: 휴대폰 앱들이 차 화면에 나와요.</p></div></li>
+<li><div><h3>즐겨찾기에 넣기</h3><p>다음부터는 즐겨찾기만 누르면 됩니다. 끝!</p></div></li>
+</ol>
+<p class="lead">그림은 갤럭시 메뉴에 맞춰 그렸습니다. 다른 휴대폰은 이름이 조금 다를 수 있습니다. 막히면 <a href="/faq/">자주 묻는 질문</a>을 보세요.</p>
+<footer><p>안드로이드 13부터 됩니다. 혼자 만드는 앱이고 Tesla, 네이버, YouTube와는 관계없습니다.</p></footer>
+</main>
+</body>
+</html>
