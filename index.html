@@ -52,14 +52,14 @@ section{padding:clamp(72px,9vw,128px) var(--pad)}
 .hero>p{margin:16px 0 26px;font-size:clamp(18px,1.8vw,23px);color:var(--soft)}
 .car{position:relative;margin-top:clamp(36px,4.6vw,60px);background:#0a0a0c;border-radius:clamp(18px,2.6vw,36px);padding:clamp(7px,1vw,14px);color:#fff;box-shadow:0 0 0 1px #0002,0 40px 60px -36px #0007}
 .scr{position:relative;overflow:hidden;border-radius:clamp(11px,1.7vw,23px);aspect-ratio:16/8.6;background:#000;text-align:left}
-.app{position:absolute;overflow:hidden;background:#232833;transition:left .55s cubic-bezier(.2,.8,.2,1),top .55s cubic-bezier(.2,.8,.2,1),width .55s cubic-bezier(.2,.8,.2,1),height .55s cubic-bezier(.2,.8,.2,1)}
+.app{position:absolute;overflow:hidden;background:#1d1e21;transition:left .55s cubic-bezier(.2,.8,.2,1),top .55s cubic-bezier(.2,.8,.2,1),width .55s cubic-bezier(.2,.8,.2,1),height .55s cubic-bezier(.2,.8,.2,1)}
 .app>svg,.pic svg.f,.pic i>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .drag .app{transition:none}
 #map{left:0;top:0;width:50%;height:100%}
 #vid{left:50%;top:0;width:50%;height:100%;background:#0d0d0f}
-#mus{left:100%;top:50%;width:50%;height:50%;background:#b3263a}
+#mus{left:100%;top:50%;width:50%;height:50%;background:#1c1d20}
 .pip #vid{border-radius:14px;box-shadow:0 12px 34px #000a;cursor:grab;touch-action:none;z-index:2}
-.turn{position:absolute;left:3%;top:4%;display:flex;align-items:center;gap:8px;background:#0a6cff;border-radius:12px;padding:8px 15px 8px 10px;font-weight:700;font-size:clamp(16px,2vw,27px);line-height:1.2;white-space:nowrap}
+.turn{position:absolute;left:3%;top:4%;display:flex;align-items:center;gap:8px;background:#0a0a0ccc;border-radius:12px;padding:8px 15px 8px 10px;font-weight:700;font-size:clamp(16px,2vw,27px);line-height:1.2;white-space:nowrap}
 .turn svg{width:1.3em;height:1.3em}
 .turn small{font-size:.6em;font-weight:600}
 #bar{position:absolute;z-index:1;top:0;bottom:0;left:50%;width:44px;margin-left:-22px;cursor:ew-resize;touch-action:none}
@@ -83,7 +83,7 @@ section{padding:clamp(72px,9vw,128px) var(--pad)}
 .ph{position:absolute;overflow:hidden;background:#0a0a0c;border:6px solid #0a0a0c;border-radius:30px;box-shadow:0 14px 30px -14px #0007}
 .tog{display:flex;flex-direction:column;gap:12px}
 .tog span{display:flex;justify-content:space-between;align-items:center;background:var(--bg);border-radius:18px;padding:17px 20px;font-weight:600}
-.tog span:after{content:"";width:46px;height:28px;border-radius:14px;background:radial-gradient(circle at 32px 14px,#fff 11px,#0000 11.7px),#30c452}
+.tog span:after{content:"";width:46px;height:28px;border-radius:14px;background:radial-gradient(circle at 32px 14px,#fff 11px,#0000 11.7px),var(--ink)}
 .say{position:absolute;left:0;top:14px;z-index:2;background:#fff;color:var(--ink);border-radius:20px;padding:14px 18px;box-shadow:0 10px 30px -8px #0005;font-weight:600;line-height:1.4}
 .say small{display:block;font-weight:400;font-size:14px;color:var(--soft)}
 
@@ -129,34 +129,29 @@ footer p+p{margin-top:10px}
 <div class="car">
 <div class="scr" id="scr">
 <div class="app" id="map">
-<svg viewBox="0 0 900 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g id="a-map">
-<rect width="900" height="640" fill="#2a303c"/>
-<path d="M-20 90C180 60 260 190 440 170S760 40 920 110V-20H-20Z" fill="#1c3a5e"/>
-<path d="M600 380q90-60 190 0t130 160v120H560q-40-190 40-280Z" fill="#2c4a40"/>
-<g fill="#343b49"><path d="M40 230h150v90H40zM220 240h120v80H220zM40 350h110v120H40zM180 350h160v70H180zM180 450h160v90H180zM520 220h130v80H520zM680 200h170v90H680zM40 500h110v110H40zM500 330h70v80h-70z"/></g>
-<g fill="none" stroke="#4d5668" stroke-width="12"><path d="M-10 335H910M-10 485H360M165 180V660M355 175V660M665 170V330M-10 215Q250 230 430 205T910 175"/></g>
-<g fill="none" stroke="#69738a" stroke-width="26"><path d="M450-10V660M450 335H910"/></g>
-<path id="rt" d="M450 660V375Q450 335 490 335H700Q745 335 760 290L800 130Q815 70 870 40" fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round"/>
-<path d="M450 660V375Q450 335 490 335H700Q745 335 760 290L800 130Q815 70 870 40" fill="none" stroke="#1a8cff" stroke-width="20" stroke-linecap="round"/>
-<path d="M600 335H700Q745 335 760 290" fill="none" stroke="#ff9417" stroke-width="20"/>
-<g id="me" transform="translate(450 500)"><circle r="34" fill="#fff"/><path d="M0-21L16 17 0 8-16 17Z" fill="#0b5cf0"/></g>
+<svg viewBox="0 0 900 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g id="a-map"><rect width="900" height="640" fill="#1d1e21"/>
+<path d="M-20 90C180 60 260 190 440 170S760 40 920 110V-20H-20Z" fill="#252a31"/>
+<path d="M600 380q90-60 190 0t130 160v120H560q-40-190 40-280Z" fill="#232725"/>
+<path d="M-4 306h19v33h-19zM21 306h35v33h-35zM-4 351h60v35h-60zM-4 398h60v36h-60zM-4 491h21v38h-21zM23 491h33v38h-33zM68 221h38v35h-38zM68 268h38v26h-38zM68 306h38v33h-38zM68 351h38v35h-38zM68 446h38v33h-38zM68 491h38v38h-38zM68 541h38v43h-38zM68 596h38v48h-38zM118 221h18v35h-18zM142 221h17v35h-17zM118 268h41v26h-41zM118 351h21v35h-21zM145 351h14v35h-14zM118 398h41v36h-41zM118 446h41v33h-41zM118 491h41v38h-41zM118 541h41v43h-41zM118 596h41v48h-41zM171 221h20v35h-20zM197 221h29v35h-29zM171 268h17v26h-17zM194 268h32v26h-32zM171 306h24v33h-24zM201 306h25v33h-25zM171 351h30v35h-30zM207 351h19v35h-19zM171 446h25v33h-25zM202 446h24v33h-24zM171 541h55v43h-55zM171 596h55v48h-55zM238 221h14v35h-14zM258 221h26v35h-26zM238 306h46v33h-46zM238 398h18v36h-18zM262 398h22v36h-22zM238 491h46v38h-46zM238 541h46v43h-46zM238 596h16v48h-16zM260 596h24v48h-24zM296 221h53v35h-53zM296 268h53v26h-53zM296 306h53v33h-53zM296 351h21v35h-21zM323 351h26v35h-26zM296 446h53v33h-53zM296 491h16v38h-16zM318 491h31v38h-31zM296 596h19v48h-19zM321 596h28v48h-28zM361 268h35v26h-35zM361 306h35v33h-35zM361 541h35v43h-35zM476 268h32v26h-32zM514 268h20v26h-20zM476 351h58v35h-58zM476 398h58v36h-58zM476 446h23v33h-23zM505 446h29v33h-29zM476 541h30v43h-30zM512 541h22v43h-22zM476 596h18v48h-18zM500 596h34v48h-34zM546 398h14v36h-14zM566 398h28v36h-28zM546 446h48v33h-48zM546 491h25v38h-25zM577 491h17v38h-17zM546 541h48v43h-48zM546 596h15v48h-15zM567 596h27v48h-27zM606 268h53v26h-53zM606 306h24v33h-24zM636 306h23v33h-23zM606 351h53v35h-53zM671 221h53v35h-53zM671 268h53v26h-53zM671 351h53v35h-53zM736 268h58v26h-58zM736 306h30v33h-30zM772 306h22v33h-22zM806 221h48v35h-48zM806 351h48v35h-48zM866 221h38v35h-38zM866 268h38v26h-38z" fill="#26272b"/>
+<path d="M62 222V660M112 222V660M232 222V660M290 222V660M402 222V660M470 222V660M540 222V660M600 222V660M730 222V660M800 222V660M860 222V660M-10 262H910M-10 300H910M-10 345H910M-10 392H560M-10 440H560M-10 485H560M-10 535H560M-10 590H560" fill="none" stroke="#2f3035" stroke-width="3"/>
+<g fill="none" stroke="#3a3b41" stroke-width="8"><path d="M-10 485H560M165 200V660M355 200V660M665 180V335M-10 215Q250 230 430 205T910 175"/></g>
+<g fill="none" stroke="#4a4c53" stroke-width="15"><path d="M450-10V660M-10 335H910"/></g>
+<path id="rt" d="M450 660V375Q450 335 490 335H700Q745 335 760 290L800 130Q815 70 870 40" fill="none" stroke="#2f7dff" stroke-width="13" stroke-linecap="round"/>
+<g id="me" transform="translate(450 500)"><circle r="40" fill="#2f7dff" opacity=".16"/><circle r="22" fill="#fff"/><path d="M0-13L10 10 0 5-10 10Z" fill="#2f7dff"/></g>
 </g></svg>
 <div class="turn"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V12q0-3 3-3h10M14 4l5 5-5 5"/></svg><span>300m <small>우회전</small></span></div>
 </div>
 <div class="app" id="vid">
-<svg viewBox="0 0 800 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g id="a-sea">
-<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#e8507a"/><stop offset="1" stop-color="#ffb35c"/></linearGradient><linearGradient id="sea" x2="0" y2="1"><stop stop-color="#e2785f"/><stop offset="1" stop-color="#57325e"/></linearGradient></defs>
-<rect width="800" height="360" fill="url(#sky)"/><circle cx="430" cy="300" r="92" fill="#fff0c2"/>
-<path d="M0 330Q120 230 230 290T420 330 620 270 800 310V370H0Z" fill="#b3486f"/>
-<rect y="345" width="800" height="300" fill="url(#sea)"/><path d="M340 372h180M365 396h130M390 420h80" stroke="#ffe2a8" stroke-width="7" stroke-linecap="round"/>
-<path d="M800 300C690 330 640 390 640 440S560 560 330 640H800Z" fill="#3a2145"/>
-<path d="M800 372C730 392 706 430 700 470S650 590 540 640H700C770 580 770 500 800 470Z" fill="#5d3f63"/>
-<path d="M790 420Q745 440 738 490T628 640" fill="none" stroke="#ffe2a8" stroke-width="6" stroke-dasharray="30 24"/>
-<path d="M0 0Q90 40 130 130 70 90 40 100 90 130 100 190 50 140 0 150Z" fill="#3a2145"/>
+<svg viewBox="0 0 800 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g id="a-sea"><defs><linearGradient id="g0" x2="0" y2="1"><stop stop-color="#8f9aa6"/><stop offset=".62" stop-color="#d9dcde"/><stop offset="1" stop-color="#e6e4e0"/></linearGradient><radialGradient id="g1"><stop stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><linearGradient id="g2" x2="0" y2="1"><stop stop-color="#a3adb7"/><stop offset="1" stop-color="#cdd2d6"/></linearGradient><linearGradient id="g3" x2="0" y2="1"><stop stop-color="#74808c"/><stop offset="1" stop-color="#aab3bb"/></linearGradient><linearGradient id="g4" x2="0" y2="1"><stop stop-color="#48535f"/><stop offset="1" stop-color="#7c8892"/></linearGradient><linearGradient id="g5" x2="0" y2="1"><stop stop-color="#252d36"/><stop offset="1" stop-color="#3f4a55"/></linearGradient></defs>
+<rect width="800" height="640" fill="url(#g0)"/><circle cx="470" cy="215" r="210" fill="url(#g1)"/><circle cx="470" cy="215" r="34" fill="#fff"/>
+<path d="M0 330C60 300 100 268 150 272S240 322 300 300 400 236 450 250 540 318 610 296 730 246 800 268V640H0Z" fill="url(#g2)"/>
+<path d="M0 392C50 372 92 330 140 338S230 402 300 384 380 322 440 336 540 408 620 380 740 330 800 352V640H0Z" fill="url(#g3)"/>
+<path d="M0 470C70 420 120 412 180 432S290 492 360 470 470 402 530 416 650 484 710 464 780 432 800 428V640H0Z" fill="url(#g4)"/>
+<path d="M0 520C80 508 130 540 210 552S360 520 430 528 560 590 640 574 760 520 800 512V640H0Z" fill="url(#g5)"/>
 </g></svg>
 </div>
 <div class="app" id="mus">
-<svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g id="a-rec"><rect width="800" height="400" fill="#b3263a"/><circle cx="400" cy="180" r="230" fill="#8f1a2e"/><circle cx="400" cy="180" r="130" fill="#16181d"/><g fill="none" stroke="#343840" stroke-width="3"><circle cx="400" cy="180" r="108"/><circle cx="400" cy="180" r="86"/></g><circle cx="400" cy="180" r="46" fill="#ffd9a0"/><circle cx="400" cy="180" r="8" fill="#16181d"/></g></svg>
+<svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g id="a-rec"><defs><linearGradient id="g6" x2="1" y2="1"><stop stop-color="#3a3b40"/><stop offset="1" stop-color="#1c1d20"/></linearGradient></defs><rect width="800" height="400" fill="url(#g6)"/><circle cx="400" cy="200" r="136" fill="#111214"/><g fill="none" stroke="#2a2b2f" stroke-width="1.5"><circle cx="400" cy="200" r="122"/><circle cx="400" cy="200" r="108"/><circle cx="400" cy="200" r="94"/><circle cx="400" cy="200" r="80"/><circle cx="400" cy="200" r="66"/></g><circle cx="400" cy="200" r="44" fill="#d9dcde"/><circle cx="400" cy="200" r="5" fill="#111214"/></g></svg>
 </div>
 <div id="bar" role="separator" aria-orientation="vertical" aria-label="두 앱의 크기 나누기" aria-valuemin="25" aria-valuemax="75" aria-valuenow="50" tabindex="0"></div>
 </div>
