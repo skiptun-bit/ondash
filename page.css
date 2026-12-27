@@ -42,3 +42,48 @@ h1{font-size:clamp(38px,8vw,60px);font-weight:700;letter-spacing:-.03em;line-hei
 h2{font-size:28px;font-weight:700;letter-spacing:-.025em}
 @media(max-width:380px){nav a[href="/release/"]:not([aria-current]){display:none}}
 dd ol{padding-left:22px;margin-top:4px}
+/* 매뉴얼 그림: 앱의 차 화면(무채색 + 초록)을 본뜸 */
+.lead+figure{margin-top:28px}
+figure{margin:0 0 18px;max-width:560px}
+.cs{display:flex;justify-content:center;align-items:center;background:#07080a;border:1px solid var(--line);border-radius:20px;padding:22px 16px;font-size:14px;font-weight:600;line-height:1.3;color:#eceef1}
+.cs i{font-style:normal}
+.cs .hot{outline:2px solid #2ecc71;outline-offset:0}
+.home{flex-wrap:wrap;gap:10px}
+.ap{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:88px;height:92px;border-radius:16px;background:#1e2229;font-size:13px}
+.ap>i{width:38px;height:38px;border-radius:11px}
+.add{background:none;border:1.5px dashed #ffffff59}
+.pair{display:flex;gap:3px;align-items:center}
+.pair i{flex:1;height:18px;border-radius:5px}
+.merge{gap:8px}
+.merge b{font-size:18px;color:#98a2ad}
+.m{background:#3b6fd4}.v{background:#b5574a}.u{background:#7a5bb0}
+.lay{gap:8px}
+.lay>span{display:flex;flex-direction:column;align-items:center;gap:9px;flex:1;max-width:112px;background:#1e2229;border-radius:14px;padding:14px 4px 11px;font-size:13px}
+.pic{display:flex;gap:3px;width:50px;height:32px}
+.pic i{flex:1;background:#8b94a0;border-radius:4px}
+.pic>span{flex:1;display:flex;flex-direction:column;gap:3px}
+.pic.p{border:2px solid #8b94a0;border-radius:6px;align-items:flex-end;justify-content:flex-end;padding:3px}
+.pic.p i{flex:none;width:20px;height:12px;border-radius:3px}
+.scr{position:relative;padding:8px;gap:8px;aspect-ratio:16/9;align-items:stretch}
+.pn{display:flex;align-items:center;justify-content:center;border-radius:12px;font-size:17px}
+.pn.m{background:#263c66}.pn.v,.float.v{background:#6d3a33}
+.grip{position:absolute;left:calc(50% - 5px);top:calc(50% - 26px);width:10px;height:52px;border-radius:5px;background:#fff}
+.sw{position:absolute;left:50%;top:calc(50% + 40px);transform:translateX(-50%);background:#0c0e11;border:1px solid #ffffff59;border-radius:99px;padding:7px 14px;font-size:13px;white-space:nowrap}
+.float{position:absolute;right:7%;bottom:12%;width:44%;height:46%;display:flex;align-items:center;justify-content:center;border-radius:12px;border:2px solid #fff;font-size:17px}
+.float:after{content:"";position:absolute;right:0;bottom:0;width:22px;height:22px;border-radius:0 0 9px;background:linear-gradient(135deg,#0000 50%,#fffc 50%)}
+.float em{position:absolute;top:7px;left:7px;width:27px;height:27px;border-radius:50%;background:#000a;font:600 14px/27px sans-serif;text-align:center}
+.float em+em{left:auto;right:7px}
+.set{flex-direction:column;align-items:stretch;gap:12px;padding:20px}
+.set div{display:flex;align-items:center;gap:8px;min-height:36px}
+.set b{margin-right:auto}
+.set i{background:#2a2f37;border-radius:10px;padding:8px 13px}
+.set i.hot{background:#2ecc71;color:#04140a;outline:0}
+.set .tg{position:relative;width:50px;height:28px;padding:0;border-radius:99px;background:#2ecc71}
+.set .tg:after{content:"";position:absolute;right:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff}
+.merge{flex-wrap:nowrap}
+.merge .ap{flex:0 1 88px;font-size:12px}
+.s{max-width:560px}
+.s div{display:grid;grid-template-columns:8.5em 1fr;gap:0 16px;padding:11px 0;border-top:1px solid var(--line)}
+.s div:first-child{border-top:0}
+.s dt{font-size:17px}
+.s dd{margin:0}
