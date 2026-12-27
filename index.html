@@ -142,11 +142,13 @@ video{display:block;width:100%;height:auto;aspect-ratio:864/808;border-radius:28
 .steps p{color:var(--soft);margin:6px 0 24px}
 .steps .go,.steps .url{margin-top:auto}
 .url{font-size:clamp(32px,3.2vw,42px);font-weight:700;letter-spacing:-.03em;line-height:1.2}
+.more{margin-top:28px;color:var(--soft)}
 footer{background:#26313d;padding:44px var(--pad) 56px;color:var(--soft);font-size:14px;line-height:1.7}
 footer p+p{margin-top:10px}
 @media(max-width:760px){
 .steps{grid-template-columns:minmax(0,1fr)}
 }
+@media(max-width:380px){nav a[href="/release/"]{display:none}}
 @media(max-width:640px){
 .scr{aspect-ratio:1/1}
 .car{margin-left:-10px;margin-right:-10px}
@@ -169,7 +171,7 @@ footer p+p{margin-top:10px}
 <div class="hero" id="hero">
 <div class="stage">
 <canvas id="view" aria-hidden="true"></canvas>
-<header><b><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#2a69ff"/><path d="M24 10l12 26-12-7-12 7z" fill="#fff"/></svg>OnDash</b><nav aria-label="메뉴"><a href="#install">설치</a><a href="/guide/">매뉴얼</a><a href="/spare/">공기계</a><a href="/release/">릴리즈노트</a></nav></header>
+<header><b><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#2a69ff"/><path d="M24 10l12 26-12-7-12 7z" fill="#fff"/></svg>OnDash</b><nav aria-label="메뉴"><a href="#install">설치</a><a href="/guide/">매뉴얼</a><a href="/spare/">공기계</a><a href="/faq/">질문</a><a href="/release/">릴리즈노트</a></nav></header>
 <div class="t1">
 <h1><span>쓰던 앱 그대로,</span><span>테슬라에서.</span></h1>
 <p><span>네이버지도, 티맵, 카카오내비를</span> <span>유튜브와 한 화면에.</span></p>
@@ -238,6 +240,7 @@ footer p+p{margin-top:10px}
 <li><b>휴대폰 설정</b><p>처음 한 번만, 2분쯤 걸립니다. 와이파이에 연결하고 앱 안내대로 개발자 옵션과 무선 디버깅을 켜세요. 개발자 옵션이 켜져 있으면 일부 은행 앱은 열리지 않습니다.</p><a class="go" href="/guide/#pair">설정 방법</a></li>
 <li><b>차에서 열기</b><p>차 와이파이를 휴대폰 핫스팟에 연결하고, 브라우저에 입력.</p><span class="url">ondash.kr</span></li>
 </ol>
+<p class="more">설치 전에 궁금한 점은 <a class="lnk" href="/faq/">자주 묻는 질문</a>에 모았습니다.</p>
 </section>
 
 <footer>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>자주 묻는 질문: 아이폰, 검은 화면, 접속 안 될 때 | OnDash</title>
+<meta name="description" content="테슬라에서 OnDash를 쓸 때 왜 아이폰은 안 되는지, 왜 개발자 옵션을 켜는지, 검은 화면이 뜨거나 접속이 안 될 때 볼 것.">
+<meta property="og:title" content="자주 묻는 질문: 아이폰, 검은 화면, 접속 안 될 때 | OnDash">
+<meta property="og:description" content="테슬라에서 OnDash를 쓸 때 왜 아이폰은 안 되는지, 왜 개발자 옵션을 켜는지, 검은 화면이 뜨거나 접속이 안 될 때 볼 것.">
+<meta property="og:image" content="https://ondash.kr/m/share.jpg">
+<meta property="og:url" content="https://ondash.kr/faq/">
+<link rel="canonical" href="https://ondash.kr/faq/">
+<meta name="theme-color" content="#0b0c0f">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/font/ondash-a.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/font/font.css">
+<link rel="stylesheet" href="/page.css">
+</head>
+<body>
+<header><a href="/"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#2a69ff"/><path d="M24 10l12 26-12-7-12 7z" fill="#fff"/></svg>OnDash</a><nav aria-label="메뉴"><a href="/#install">설치</a><a href="/guide/">매뉴얼</a><a href="/spare/">공기계</a><a href="/faq/" aria-current=page>질문</a><a href="/release/">릴리즈노트</a></nav></header>
+<main>
+<h1>자주 묻는 질문</h1>
+<div class="toc"><a href="#top">제일 많이 묻는 것</a><a href="#before">설치 전에</a><a href="#use">쓰는 중에</a></div>
+<h2 id="top">제일 많이 묻는 것</h2>
+<dl>
+<dt>왜 아이폰은 안 돼요?</dt><dd>아이폰은 앱이 다른 앱을 따로 띄우고 대신 조작하는 걸 막아 둡니다. 그래서 지도와 유튜브를 나눠 띄우고 차에서 누르는 게 안 됩니다. 안드로이드 13 이상인 휴대폰이나 태블릿이 필요합니다.</dd>
+<dt>왜 개발자 옵션을 켜야 돼요?</dt><dd>안드로이드도 보통 앱은 다른 앱을 차 화면에 띄우고 조작할 수 없습니다. 개발자 옵션의 ‘무선 디버깅’을 켜야 그 권한을 받을 수 있습니다. 루팅은 아닙니다. 연결은 처음 한 번이면 되고, <a href="/guide/#pair">켜는 순서</a>는 매뉴얼에 있습니다.</dd>
+<dt>왜 검은 화면이 떠요?</dt><dd>넷플릭스처럼 화면 녹화를 막는 앱은 원래 까맣게 나옵니다. 고칠 수 없습니다. 다른 앱도 까맣다면 앱을 최신 버전으로 올려 보고, 그대로면 앱 설정의 ‘문제 신고’로 알려 주세요.</dd>
+<dt>왜 접속이 안 돼요?</dt><dd>순서대로 보세요.<ol><li>차 와이파이가 내 휴대폰 핫스팟에 연결됐는지</li><li>휴대폰에서 CarCast 앱이 켜져 있는지</li><li>휴대폰을 껐다 켰다면, 와이파이에 연결하고 앱을 한 번 열기</li><li>ondash.kr이 안 열리면 앱에 나온 주소를 직접 치기. 보통 192.0.0.4:8765</li></ol></dd>
+<dt>왜 설치가 안 돼요?</dt><dd>구글 그룹에 가입하고 30분~1시간은 지나야 열립니다. 그 뒤에도 안 되면 그룹에 가입한 계정과 플레이 스토어 계정이 같은지 보세요.</dd>
+</dl>
+<h2 id="before">설치 전에</h2>
+<dl>
+<dt>무료예요?</dt><dd>지금은 무료로 테스트 중이고, 정식 출시도 무료로 할 예정입니다.</dd>
+<dt>왜 구글 그룹에 가입해야 돼요?</dt><dd>아직 테스트 중인 앱이라 가입한 계정에만 플레이 스토어가 열립니다. <a href="/#install">설치 순서</a>대로 하면 됩니다.</dd>
+<dt>CarCast는 다른 앱이에요?</dt><dd>같은 앱입니다. 스토어와 앱 안에서는 이름이 아직 CarCast로 나옵니다.</dd>
+<dt>티맵이나 카카오내비도 돼요?</dt><dd>네. 네이버지도, 티맵, 카카오내비 다 됩니다. 공유한 주소로 바로 길안내를 시작하는 기능만 네이버지도가 필요합니다.</dd>
+<dt>차에도 뭘 설치해요?</dt><dd>아니요. 앱은 휴대폰에만 설치하고, 차에서는 브라우저로 엽니다.</dd>
+<dt>은행 앱은 그대로 쓸 수 있어요?</dt><dd>일부는 안 열립니다. 개발자 옵션이 켜져 있으면 막는 은행·보안 앱이 있습니다. 개발자 옵션을 끄면 이 앱은 쓸 수 없습니다.</dd>
+<dt>안 쓰는 폰이나 태블릿도 돼요?</dt><dd>유심이 없어도 됩니다. 순서가 조금 달라서 <a href="/spare/">공기계로 연결하기</a>에 따로 적었습니다.</dd>
+</dl>
+<h2 id="use">쓰는 중에</h2>
+<dl>
+<dt>탈 때마다 앱을 켜야 돼요?</dt><dd>아니요. 앱 설정의 ‘차 블루투스’에서 내 차를 골라 두면 차에 탈 때 핫스팟까지 저절로 켜집니다.</dd>
+<dt>데이터 많이 써요?</dt><dd>차에서 지도와 유튜브를 쓰는 만큼 휴대폰 모바일 데이터를 씁니다. 차 화면 버튼 줄의 ‘설정’에서 화질을 ‘절약’으로 낮출 수 있습니다.</dd>
+<dt>운전 중에 만져도 돼요?</dt><dd>하지 마세요. 설정과 앱 배치는 주차했을 때나 조수석에서만 하세요.</dd>
+<dt>여기에 없는 건 어디에 물어봐요?</dt><dd>앱 설정의 ‘문제 신고’나 <a href="https://www.youtube.com/channel/UCSPOGC0ByMUTq_Tp9fTspSw/videos">유튜브 영상</a> 댓글로 물어보세요. 자세한 사용법은 <a href="/guide/">매뉴얼</a>에 있습니다.</dd>
+</dl>
+<footer><p>안드로이드 13부터 됩니다. 혼자 만드는 앱이고 Tesla, 네이버, YouTube와는 관계없습니다.</p></footer>
+</main>
+</body>
+</html>

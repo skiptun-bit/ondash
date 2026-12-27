@@ -40,3 +40,5 @@ body{letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
 nav a{font-size:14px;text-decoration:none}
 h1{font-size:clamp(38px,8vw,60px);font-weight:700;letter-spacing:-.03em;line-height:1.15}
 h2{font-size:28px;font-weight:700;letter-spacing:-.025em}
+@media(max-width:380px){nav a[href="/release/"]:not([aria-current]){display:none}}
+dd ol{padding-left:22px;margin-top:4px}
