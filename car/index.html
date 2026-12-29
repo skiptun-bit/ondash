@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>OnDash</title>
+<link rel="icon" href="/favicon.svg">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#0f1113}
+body{display:flex;align-items:center;justify-content:center;font:600 28px sans-serif;color:#f1f2f4}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;opacity:0}
+iframe.on{opacity:1}
+</style>
+<p>차 화면을 여는 중</p>
+<script>
+// 차 브라우저 전용: 휴대폰 화면을 이 페이지 안에 띄워 주소 칸에 ondash.kr 이 남게 함. 배터리·온도는 탭 제목으로
+// 앱이 옛날 판이거나(embed.js 가 403) 휴대폰에 안 닿거나 틀 안에서 안 열리면 숫자 주소로 넘어감
+const two = location.search === '?2', ip = two ? '192.0.0.2' : '192.0.0.4';
+const phone = 'https://' + ip.replace(/\./g, '-') + '.local-ip.sh:8766';
+let done = false, asked = 0;
+const old = () => { if (!done) { done = true; location.replace('http://' + ip + ':8765/'); } };
+let limit = setTimeout(old, 4000);
+history.replaceState({ car: 1 }, '', two ? '/2/' : '/');
+const ask = () => {
+const probe = document.createElement('script');
+probe.referrerPolicy = 'origin';
+probe.src = phone + '/embed.js';
+probe.onerror = () => asked++ ? old() : setTimeout(ask, 1000);   // 신호가 잠깐 끊긴 것일 수 있어 한 번만 더
+probe.onload = () => {
+  if (done) return;
+  clearTimeout(limit);
+  limit = setTimeout(old, 10000);
+  const f = document.createElement('iframe');
+  f.allow = 'autoplay; fullscreen; local-network-access; local-network';
+  f.src = phone + '/';
+  addEventListener('message', e => {
+    if (e.origin !== phone || e.source !== f.contentWindow || done) return;
+    if (e.data.pong) clearTimeout(dead);
+    if (e.data.old) { try { localStorage.noframe = Date.now(); } catch (x) {} return old(); }   // 틀 안에서 쿠키를 막은 브라우저
+    if (e.data.ready) { clearTimeout(limit); f.className = 'on'; f.focus(); }
+    if (typeof e.data.title === 'string') document.title = e.data.title;
+  });
+  // 틀 안에서 새로고침하다 신호가 끊기면 브라우저 오류 화면이 남음 → 답이 없으면 다시 엶
+  let dead;
+  f.onload = () => {
+    clearTimeout(dead);
+    dead = setTimeout(() => { f.src = phone + '/'; }, 5000);
+    f.contentWindow.postMessage('?', phone);
+  };
+  document.body.append(f);
+};
+document.head.append(probe);
+};
+let no = 0; try { no = +localStorage.noframe || 0; } catch (e) {}
+if (Date.now() - no < 864e5) old(); else ask();   // 하루 뒤에 다시 시도(브라우저가 바뀌었을 수 있음)
+</script>

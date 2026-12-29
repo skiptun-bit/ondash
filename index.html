@@ -6,13 +6,14 @@
 <script>
 // 앱의 ‘사용법’이 여는 주소
 if (location.hash === '#setup') location.replace('/start/');
-// 차 브라우저에서 열면 바로 휴대폰 화면으로(192.0.0.4 = 휴대폰이 핫스팟에서 쓰는 고정 주소)
+// 차 브라우저에서 열면 바로 휴대폰 화면으로(/car/ 가 휴대폰 화면을 안에 띄우고 주소는 ondash.kr 그대로 둠. https 여야 영상이 부드러움)
 // 뒤로 가기로 돌아왔을 때는 다시 넘기지 않고 안내를 남겨 둠
 // 차 이름 없이 보통 리눅스 크롬처럼 보이는 차도 있음 → 안드로이드가 아닌 리눅스는 모두 차로 봄(검색 로봇은 뺌)
 if (/Tesla|QtCarBrowser|Linux/.test(navigator.userAgent) && !/Android|CrOS|bot|crawl|spider|compatible|Headless/i.test(navigator.userAgent)) {
   document.documentElement.classList.add('incar');
   const nav = performance.getEntriesByType('navigation')[0];
-  if (!nav || nav.type !== 'back_forward') window.carGo = setTimeout(() => { location.href = 'http://192.0.0.4:8765/' }, 300);
+  if (history.state && history.state.car) location.replace('/car/');   // 앞으로 가기로 차 화면 자리에 온 것
+  else if (!nav || nav.type !== 'back_forward') window.carGo = setTimeout(() => { location.href = 'https://ondash.kr/car/' }, 300);
 }
 </script>
 <title>테슬라에서 네이버지도, 티맵, 카카오내비, 유튜브 보기 | OnDash</title>
