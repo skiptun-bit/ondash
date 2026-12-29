@@ -133,8 +133,9 @@ h1 span{display:block}
 
 .t1>.fit{margin:18px 0 0;font-size:clamp(14px,1.2vw,16px);font-weight:600}
 .t1>.wait{margin:6px 0 0;font-size:clamp(13px,1.1vw,15px)}.t1 .wait{color:var(--soft)}.film .t1>.wait{color:#c9d3e6;text-shadow:0 1px 10px #0b1020}
+.t1>.count{display:inline-flex;align-items:center;gap:.55em;margin:16px 0 0;padding:.5em 1.05em;border-radius:99px;background:#0b1226b0;box-shadow:inset 0 0 0 1px #ffffff26;color:#fff;font-size:clamp(14px,1.2vw,16px)}.count i{width:8px;height:8px;border-radius:50%;background:#3ecf74}.count b{font-weight:800;font-variant-numeric:tabular-nums}
 .t1 p span{white-space:nowrap}
-@media(max-height:480px){.film .stage .down{display:none}}
+@media(max-height:480px){.film .stage .down,.film .t1>.count{display:none}}
 .film .t1>.fit{color:#fff;text-shadow:0 1px 10px #1d2733cc,0 0 3px #1d273399}
 
 #incar{display:none}
@@ -233,6 +234,7 @@ footer p+p{margin-top:10px}
 <a class="go" href="#install">설치하기</a>
 <p class="fit"><span>안드로이드 13 이상</span> · <span>아이폰은 안 됩니다</span> · <span>차에는 설치할 것 없음</span></p>
 <p class="wait"><span>테스트 중</span> · <span>가입하고 30분~1시간 뒤 설치</span> · <span>설정 2분</span></p>
+<p class="count"><i></i><span>테스터 <b>340명</b>이 함께하고 있습니다</span></p>
 </div>
 <p class="line">차에 타면 이어집니다</p>
 <svg class="down" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
