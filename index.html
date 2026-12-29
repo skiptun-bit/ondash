@@ -143,7 +143,9 @@ h1 span{display:block}
 
 #incar{display:none}
 .incar body{overflow:hidden}
-.incar #incar{display:flex;position:fixed;inset:0;z-index:20;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:24px;background:var(--bg);text-align:center;font-size:22px}
+.incar #incar{display:flex;position:fixed;inset:0;z-index:20;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:24px;background:#03050b;text-align:center;font-size:22px}
+.incar #incar>*{animation:late .3s 1.2s both}
+@keyframes late{from{opacity:0}}
 #incar ul{list-style:none;padding:0;color:var(--soft);line-height:1.7}
 #incar button{padding:12px;color:var(--link)}
 
