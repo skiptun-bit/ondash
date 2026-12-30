@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>테슬라에 안드로이드 앱 띄우는 방법 | OnDash 매뉴얼</title>
-<meta name="description" content="처음 설정, 앱 추가하고 합치기, 반반과 3분할, 작은 창, 설정 기능 설명, 안 될 때 확인할 것까지.">
-<meta property="og:title" content="테슬라에 안드로이드 앱 띄우는 방법 | OnDash 매뉴얼">
-<meta property="og:description" content="처음 설정, 앱 추가하고 합치기, 반반과 3분할, 작은 창, 설정 기능 설명, 안 될 때 확인할 것까지.">
+<title>테슬라에서 앱 추가하고 화면 나누는 법 | OnDash 사용법</title>
+<meta name="description" content="앱 추가하고 합치기, 반반과 3분할, 작은 창, 설정 기능 설명, 안 될 때 확인할 것까지.">
+<meta property="og:title" content="테슬라에서 앱 추가하고 화면 나누는 법 | OnDash 사용법">
+<meta property="og:description" content="앱 추가하고 합치기, 반반과 3분할, 작은 창, 설정 기능 설명, 안 될 때 확인할 것까지.">
 <meta property="og:image" content="https://ondash.kr/m/share.jpg">
 <meta property="og:url" content="https://ondash.kr/guide/">
 <link rel="canonical" href="https://ondash.kr/guide/">
@@ -17,21 +17,12 @@
 <link rel="stylesheet" href="/page.css">
 </head>
 <body>
-<header><a href="/"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#2a69ff"/><path d="M24 10l12 26-12-7-12 7z" fill="#fff"/></svg>OnDash</a><nav aria-label="메뉴"><a href="/#install">설치</a><a href="/guide/" aria-current=page>매뉴얼</a><a href="/spare/">공기계</a><a href="/faq/">질문</a><a href="/release/">릴리즈노트</a></nav></header>
+<header><a href="/"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#2a69ff"/><path d="M24 10l12 26-12-7-12 7z" fill="#fff"/></svg>OnDash</a><nav aria-label="메뉴"><a href="/#install">설치</a><a href="/guide/" aria-current=page>사용법</a><a href="/spare/">공기계</a><a href="/faq/">질문</a><a href="/release/">릴리즈노트</a></nav></header>
 <main>
-<h1>매뉴얼</h1>
-<p class="lead">앱 1.1.0 기준입니다. 1.1.0 전에는 앱 이름이 CarCast였습니다.</p>
-<div class="toc"><a href="#pair">처음 설정</a><a href="#car">차에서 열기</a><a href="#home">앱 추가</a><a href="#group">앱 합치기</a><a href="#screen">화면 나누기</a><a href="#pip">작은 창</a><a href="#carset">차 화면 설정</a><a href="#settings">휴대폰 앱 설정</a><a href="#share">주소 공유</a><a href="#trouble">안 될 때</a></div>
+<h1>사용법</h1>
+<p class="lead" id="pair">아직 설치 전이면 <a href="/start/">설치 방법</a>부터 보세요.</p>
+<div class="toc"><a href="#home">앱 추가</a><a href="#group">앱 합치기</a><a href="#screen">화면 나누기</a><a href="#pip">작은 창</a><a href="#carset">차 화면 설정</a><a href="#settings">휴대폰 앱 설정</a><a href="#share">주소 공유</a><a href="#wifi">와이파이로 연결</a><a href="#trouble">안 될 때</a></div>
 <p class="warn">운전 중에는 화면을 조작하지 마세요. 설정과 앱 배치는 주차했을 때나 조수석에서만 하세요.</p>
-<h2 id="pair">처음 설정 <small>한 번만, 2분쯤</small></h2>
-<p class="lead">앱 설치부터 숫자 넣기까지 한 단계에 그림 하나씩 있습니다. <a href="/start/#phone">그림 보고 따라 하기</a></p>
-<h2 id="car">차에서 열기</h2>
-<ol class="way">
-<li><b>차 와이파이를 내 휴대폰 핫스팟에 연결</b></li>
-<li><b>차 브라우저에 입력</b><span class="addr">ondash.kr</span><p>안 열리면 앱에 나온 주소를 치세요. 보통 192.0.0.4:8765입니다.</p></li>
-<li><b>즐겨찾기에 넣기</b><p>다음부터는 즐겨찾기만 누르면 됩니다.</p></li>
-</ol>
-<p class="lead">핫스팟 대신 집이나 공용 와이파이로 연결하면 처음 한 번 6자리 숫자를 물어봅니다. 숫자는 앱 설정의 ‘핫스팟 말고 와이파이로 연결’에 있습니다. 유심 없는 기기는 <a href="/spare/">공기계로 연결하기</a>를 보세요.</p>
 <h2 id="home">앱 추가</h2>
 <figure><div class="cs home" role="img" aria-label="홈 화면 그림. 앱 세 개 옆에 앱 추가와 편집 단추"><span class="ap "><i class="m"></i>지도</span><span class="ap "><i class="v"></i>영상</span><span class="ap "><i class="u"></i>음악</span><span class="ap add hot">+ 앱 추가</span><span class="ap add">편집</span></div></figure>
 <p class="lead">홈에서 ‘+ 앱 추가’를 누르고 쓸 앱을 고르세요. 뺄 때는 ‘편집’에서 ✕를 누릅니다.</p>
@@ -73,6 +64,8 @@
 </dl>
 <h2 id="share">주소 공유해서 길안내</h2>
 <p class="lead">카톡이나 지도에서 주소를 ‘OnDash 길안내’로 공유하면 차 화면에 길안내 버튼이 뜹니다. 네이버 지도가 필요합니다.</p>
+<h2 id="wifi">와이파이로 연결</h2>
+<p class="lead">핫스팟 대신 집이나 공용 와이파이로 연결하면 처음 한 번 6자리 숫자를 물어봅니다. 숫자는 앱 설정의 ‘핫스팟 말고 와이파이로 연결’에 있습니다. 유심 없는 기기는 <a href="/spare/">공기계로 연결하기</a>를 보세요.</p>
 <h2 id="trouble">안 될 때</h2>
 <dl>
 <dt>휴대폰을 껐다 켠 뒤로 안 돼요</dt><dd>와이파이에 연결한 상태에서 앱을 한 번 여세요.</dd>
