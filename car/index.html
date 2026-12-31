@@ -82,19 +82,23 @@ const show = f => {
 };
 // 차 브라우저 전용: 휴대폰 화면을 이 페이지 안에 띄워 주소 칸에 ondash.kr 이 남게 함. 배터리·온도는 탭 제목으로
 // 앱이 옛날 판이거나(embed.js 가 403) 휴대폰에 안 닿거나 틀 안에서 안 열리면 숫자 주소로 넘어감
-const two = location.search === '?2', ip = two ? '192.0.0.2' : '192.0.0.4';
-const phone = 'https://' + ip.replace(/\./g, '-') + '.local-ip.sh:8766';
-let done = false, asked = 0;
+// 폰 주소는 .4 아니면 .2(기종·통신사마다 다름) → 둘 다 묻고 먼저 답하는 쪽으로. /2 는 둘 다 답이 없을 때 넘어갈 숫자만 다름
+// shortcut: 둘 다 embed.js 에 답이 없으면(옛날 앱) 어느 쪽인지 몰라 친 주소 그대로 감, 옛날 앱이 없어지면 그대로 둬도 됨
+const two = location.search === '?2';
+let ip = two ? '192.0.0.2' : '192.0.0.4', phone = '', fails = 0;
+let done = false;
 const old = () => { if (!done) { done = true; location.replace('http://' + ip + ':8765/'); } };
 let limit = setTimeout(old, 4000);
 history.replaceState({ car: 1 }, '', two ? '/2/' : '/');
-const ask = () => {
+const ask = (to, again) => {
+const from = 'https://' + to.replace(/\./g, '-') + '.local-ip.sh:8766';
 const probe = document.createElement('script');
 probe.referrerPolicy = 'origin';
-probe.src = phone + '/embed.js';
-probe.onerror = () => asked++ ? old() : setTimeout(ask, 1000);   // 신호가 잠깐 끊긴 것일 수 있어 한 번만 더
+probe.src = from + '/embed.js';
+probe.onerror = () => { if (phone) return; if (!again) setTimeout(ask, 1000, to, true); else if (++fails > 1) old(); };   // 신호가 잠깐 끊긴 것일 수 있어 한 번만 더
 probe.onload = () => {
-  if (done) return;
+  if (done || phone) return;
+  ip = to; phone = from;
   clearTimeout(limit);
   limit = setTimeout(old, 10000);
   const f = document.createElement('iframe');
@@ -103,7 +107,7 @@ probe.onload = () => {
   addEventListener('message', e => {
     if (e.origin !== phone || e.source !== f.contentWindow || done) return;
     if (e.data.pong) clearTimeout(dead);
-    if (e.data.old) { try { localStorage.noframe = Date.now(); } catch (x) {} return old(); }   // 틀 안에서 쿠키를 막은 브라우저
+    if (e.data.old) { try { localStorage.noframe = Date.now(); localStorage.ip = ip; } catch (x) {} return old(); }   // 틀 안에서 쿠키를 막은 브라우저
     if (e.data.ready) { clearTimeout(limit); show(f); }
     if (typeof e.data.title === 'string') document.title = e.data.title;
   });
@@ -119,5 +123,5 @@ probe.onload = () => {
 document.head.append(probe);
 };
 let no = 0; try { no = +localStorage.noframe || 0; } catch (e) {}
-if (Date.now() - no < 864e5) old(); else ask();   // 하루 뒤에 다시 시도(브라우저가 바뀌었을 수 있음)
+if (Date.now() - no < 864e5) { ip = localStorage.ip || ip; old(); } else { ask('192.0.0.4'); ask('192.0.0.2'); }   // 하루 뒤에 다시 시도(브라우저가 바뀌었을 수 있음)
 </script>
